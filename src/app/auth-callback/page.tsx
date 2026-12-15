@@ -1,19 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { getAuthStatus } from "./actions";
 
 const Page = () => {
-  const [configId, setConfigId] = useState<string | null>(null);
   const router = useRouter();
-
-  useEffect(() => {
-    const configurationId = localStorage.getItem("configurationId");
-    if (configurationId) setConfigId(configurationId);
-  }, []);
 
   const { data } = useQuery({
     queryKey: ["auth-callback"],
@@ -22,14 +16,17 @@ const Page = () => {
     retryDelay: 500,
   });
 
-  if (data?.success) {
+  useEffect(() => {
+    if (!data?.success) return;
+
+    const configId = localStorage.getItem("configurationId");
     if (configId) {
       localStorage.removeItem("configurationId");
       router.push(`/configure/preview?id=${configId}`);
     } else {
       router.push("/");
     }
-  }
+  }, [data, router]);
 
   return (
     <div className="w-full mt-24 flex justify-center">

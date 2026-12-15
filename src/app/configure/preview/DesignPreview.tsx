@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { cn, formatPrice } from "@/lib/utils";
 import { COLORS, FINISHES, MODELS } from "@/validators/option-validators";
-import { Configuration } from "@prisma/client";
+import type { Configuration } from "@/generated/prisma/browser";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -24,6 +24,8 @@ const DesignPreview = ({ configuration }: { configuration: Configuration }) => {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
 
   const [showConfetti, setShowConfetti] = useState<boolean>(false);
+  // react-dom-confetti only fires on a false -> true change of `active`, so it must flip after mount.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setShowConfetti(true), []);
 
   const { color, model, finish, material } = configuration;

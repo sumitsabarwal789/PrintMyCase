@@ -11,7 +11,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function POST(req: Request) {
   try {
     const body = await req.text();
-    const signature = headers().get("stripe-signature");
+    const signature = (await headers()).get("stripe-signature");
 
     if (!signature) {
       return new Response("Invalid signature", { status: 400 });
@@ -40,7 +40,12 @@ export async function POST(req: Request) {
       }
 
       const billingAddress = session.customer_details!.address;
-      const shippingAddress = session.shipping_details!.address;
+      // Stripe API 2025-03-31+ moved shipping_details under collected_information.
+      // Fall back to the old location for webhook endpoints still pinned to an older API version.
+      const shippingAddress = (
+        session.collected_information?.shipping_details ??
+        (session as unknown as { shipping_details?: Stripe.Checkout.Session.CollectedInformation.ShippingDetails | null }).shipping_details
+      )?.address;
 
       const updatedOrder = await db.order.update({
         where: {

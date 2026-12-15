@@ -4,7 +4,7 @@ import { BASE_PRICE, PRODUCT_PRICES } from "@/config/products";
 import { db } from "@/db";
 import { stripe } from "@/lib/stripe";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
-import { Order } from "@prisma/client";
+import type { Order } from "@/generated/prisma/browser";
 
 export const createCheckoutSession = async ({
   configId,
@@ -70,7 +70,7 @@ export const createCheckoutSession = async ({
   const stripeSession = await stripe.checkout.sessions.create({
     success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/thank-you?orderId=${order.id}`,
     cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/configure/preview?id=${configuration.id}`,
-    payment_method_types: ["card"],
+    allowed_payment_method_types: ["card"],
     mode: "payment",
     shipping_address_collection: { allowed_countries: ["IN", "US"] },
     metadata: {

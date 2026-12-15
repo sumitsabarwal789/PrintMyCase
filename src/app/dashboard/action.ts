@@ -1,7 +1,7 @@
 "use server";
 
 import { db } from "@/db";
-import { OrderStatus } from "@prisma/client";
+import { OrderStatus } from "@/generated/prisma/browser";
 
 export const changeOrderStatus = async ({
   id,

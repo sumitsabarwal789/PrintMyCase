@@ -18,6 +18,9 @@ const ThankYou = () => {
     queryFn: async () => await getPaymentStatus({ orderId }),
     retry: true,
     retryDelay: 500,
+    // `false` means the Stripe webhook hasn't marked the order paid yet; it is a successful
+    // result, so `retry` never fires. Poll until the order is paid.
+    refetchInterval: (query) => (query.state.data === false ? 1500 : false),
   });
 
   if (data === undefined) {

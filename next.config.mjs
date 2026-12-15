@@ -1,7 +1,11 @@
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-    images: {
-      domains: ['utfs.io'],
-    },
-  }
-  
-  export default nextConfig
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "utfs.io" },
+      { protocol: "https", hostname: "*.ufs.sh" },
+    ],
+  },
+};
+
+export default nextConfig;
