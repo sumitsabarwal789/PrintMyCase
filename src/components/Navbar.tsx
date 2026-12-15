@@ -26,10 +26,17 @@ const Navbar = async () => {
             {user ? (
               <>
                 <LogoutLink
+                  postLogoutRedirectURL={process.env.KINDE_SITE_URL}
                   className={buttonVariants({ size: "sm", variant: "ghost" })}
                 >
                   Sign Out
                 </LogoutLink>
+                <Link
+                  href="/orders"
+                  className={buttonVariants({ size: "sm", variant: "ghost" })}
+                >
+                  My Orders
+                </Link>
                 {isAdmin ? (
                   <Link
                     href="/dashboard"

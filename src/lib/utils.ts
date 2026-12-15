@@ -44,3 +44,19 @@ export function constructMetadata({
     metadataBase: new URL("https://print-my-case.vercel.app/"),
   };
 }
+
+// Matches the "Delivery usually takes 4-5 days" promise in the order confirmation email.
+export const DELIVERY_DAYS = { min: 4, max: 5 } as const;
+
+export const getEstimatedDelivery = (orderDate: Date) => {
+  const addDays = (days: number) => {
+    const date = new Date(orderDate);
+    date.setDate(date.getDate() + days);
+    return date;
+  };
+
+  return {
+    earliest: addDays(DELIVERY_DAYS.min),
+    latest: addDays(DELIVERY_DAYS.max),
+  };
+};
