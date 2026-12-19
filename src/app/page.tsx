@@ -6,8 +6,20 @@ import { buttonVariants } from "@/components/ui/button";
 import EdgeBlurMarqueeHero, {
   type EdgeBlurMarqueeImage,
 } from "@/components/ui/edge-blur-marquee-hero";
-import { ArrowRight, Check, Star } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  ImagePlus,
+  Palette,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Star,
+  Zap,
+} from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 // Customer photos that drift behind the hero, one list per row.
 const HERO_ROWS: EdgeBlurMarqueeImage[][] = [
@@ -31,12 +43,6 @@ const HERO_ROWS: EdgeBlurMarqueeImage[][] = [
   ],
 ];
 
-const HERO_FEATURES = [
-  "High-quality, durable material",
-  "3 year print guarantee",
-  "All iPhone models supported",
-];
-
 const HERO_AVATARS = [
   "/users/user-7.jpeg",
   "/users/user-6.jpeg",
@@ -45,9 +51,92 @@ const HERO_AVATARS = [
   "/users/user-5.jpg",
 ];
 
+const FEATURES = [
+  { icon: ShieldCheck, label: "High-quality, durable material" },
+  { icon: BadgeCheck, label: "3 year print guarantee" },
+  { icon: Smartphone, label: "All iPhone models supported" },
+  { icon: Zap, label: "Wireless charging compatible" },
+];
+
+// Same three steps the configurator walks through.
+const STEPS = [
+  {
+    icon: ImagePlus,
+    title: "Add image",
+    description: "Choose an image for your case",
+  },
+  {
+    icon: Palette,
+    title: "Customize design",
+    description: "Make the case yours",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Summary",
+    description: "Review your final design",
+  },
+];
+
+const CASE_DETAILS = [
+  "High-quality silicone material",
+  "Scratch- and fingerprint resistant coating",
+  "Wireless charging compatible",
+  "High quality printing",
+];
+
+const TESTIMONIALS = [
+  {
+    before:
+      "The case feels durable and I even got a compliment on the design. Had the case for two and half months now and ",
+    highlight: "the image is super clear.",
+    after:
+      " On the case I had before, the image started fading into yellow-ish colour after a couple of weeks. Love this new case!",
+    name: "Amit Sharma",
+    avatar: "/users/user-8.jpg",
+  },
+  {
+    before:
+      "I usually keep my keys in my pocket and that led to some pretty heavy scratch marks on all of my last phone cases. This one, besides a barely noticeable scratch on the corner, ",
+    highlight: "looks brand new after a year of usage.",
+    after: " Highly recommended!",
+    name: "Priya Das",
+    avatar: "/users/user-9.jpg",
+  },
+];
+
+function Stars({ className }: { className?: string }) {
+  return (
+    <div className="flex gap-0.5">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className={`text-primary fill-primary ${className}`} />
+      ))}
+    </div>
+  );
+}
+
+function SectionHeading({
+  eyebrow,
+  children,
+}: {
+  eyebrow: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <p className="text-sm font-semibold uppercase tracking-widest text-primary">
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 tracking-tight text-balance font-bold leading-tight! text-foreground text-4xl md:text-5xl">
+        {children}
+      </h2>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main className="bg-background">
+      {/* Hero */}
       <section className="h-[calc(100svh-3.5rem)] min-h-[680px]">
         <EdgeBlurMarqueeHero
           rowImages={HERO_ROWS}
@@ -57,7 +146,7 @@ export default function Home() {
           phoneCardHeight={152}
           radius={28}
           speed={30}
-          rainbow={60}
+          rainbow={45}
           backdropWidth={64}
           backdropHeight={92}
           backdropOpacity={94}
@@ -68,35 +157,35 @@ export default function Home() {
           <div className="flex flex-col items-center text-center">
             <h1 className="tracking-tight text-balance font-bold leading-tight! text-foreground text-4xl sm:text-5xl md:text-6xl">
               Your image on a{" "}
-              <span className="bg-primary px-2 text-primary-foreground rounded-sm">
+              <span className="relative inline-block text-primary">
                 Custom
+                <Icons.underline className="pointer-events-none absolute inset-x-0 -bottom-3 text-primary/60" />
               </span>{" "}
               Phone Case
             </h1>
-            <p className="mt-5 text-base sm:text-lg max-w-prose text-muted-foreground text-balance">
+            <p className="mt-6 text-base sm:text-lg max-w-prose text-muted-foreground text-balance">
               Capture your favourite memories with your own{" "}
               <span className="font-semibold text-foreground">one-of-one</span>{" "}
               phone case. PrintMyCase allows you to protect your memories, not
               just your phone case.
             </p>
 
-            <ul className="mt-5 flex flex-col sm:flex-row flex-wrap justify-center gap-x-6 gap-y-2 text-sm sm:text-base font-medium">
-              {HERO_FEATURES.map((feature) => (
-                <li key={feature} className="flex gap-1.5 items-center">
-                  <Check className="h-5 w-5 shrink-0 text-primary" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
+              <Link
+                href="/configure/upload"
+                className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-8 text-base")}
+              >
+                Create your case now <ArrowRight className="h-4 w-4 ml-1.5" />
+              </Link>
+              <Link
+                href="#how-it-works"
+                className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "h-12 rounded-full px-6 text-base")}
+              >
+                How it works
+              </Link>
+            </div>
 
-            <Link
-              href="/configure/upload"
-              className={buttonVariants({ size: "lg", className: "mt-7" })}
-            >
-              Create your case now <ArrowRight className="h-4 w-4 ml-1.5" />
-            </Link>
-
-            <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
               <div className="flex -space-x-4">
                 {HERO_AVATARS.map((src) => (
                   <img
@@ -108,12 +197,8 @@ export default function Home() {
                 ))}
               </div>
               <div className="flex flex-col items-center sm:items-start">
-                <div className="flex gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 text-primary fill-primary" />
-                  ))}
-                </div>
-                <p>
+                <Stars className="h-4 w-4" />
+                <p className="text-sm">
                   <span className="font-semibold">1.250</span> Happy Customers
                 </p>
               </div>
@@ -122,184 +207,162 @@ export default function Home() {
         </EdgeBlurMarqueeHero>
       </section>
 
-      {/* value proposition section */}
-      <section className=" bg-muted py-24">
-        <MaxWidthWrapper
-          className="flex flex-col items-center gap-16
-sm:gap-32"
-        >
-          <div
-            className="flex flex-col lg:flex-row items-center gap-4
-sm:gap-6"
-          >
-            <h2
-              className="order-1 mt-2 tracking-tight text-center
-text-balance leading-tight! font-bold text-5xl md:text-6xl
-text-foreground"
-            >
-              What our{" "}
-              <span className="relative px-2">
-                customers{" "}
-                <Icons.underline className="hidden sm:block pointer-events-none absolute inset-x-0 -bottom-6 text-primary" />
-              </span>{" "}
-              say
-            </h2>
-            <img
-              src="/logo-2.png"
-              alt="image"
-              className="w-24 order-0 lg:order-2 pt-1"
-            />
-          </div>
-
-          {/* Customer review section */}
-          <div
-            className="mx-auto grid max-w-2xl grid-cols-1 px-4 lg:mx-0
-1g:max-w-none lg:grid-cols-2 gap-y-16"
-          >
-            <div className="flex flex-auto flex-col gap-4 lg:pr-8 x1:pr-20">
-              <div className="flex gap-0.5 mb-2">
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5 text-primary fill-primary" />
-              </div>
-              <div className="text-lg leading-8">
-                <p>
-                  "The case feels durable and I even got a compliment on the
-                  design. Had the case for two and half months now and{" "}
-                  <span className="px-2 bg-highlight text-highlight-foreground rounded-sm space-x-2">
-                    the image is super clear.{" "}
-                  </span>{" "}
-                  On the case I had before , the image started fading into
-                  yrllow-ish colour after a couple of weeks. Love this new Case"{" "}
-                </p>
-              </div>
-
-              <div className="flex gap-4 mt-2">
-                <img
-                  src="/users/user-8.jpg"
-                  alt=""
-                  className="rounded-full w-12 h-12"
-                />
-                <div className="flez flex-col">
-                  <p className="font-semibold">Amit Sharma</p>
-                  <div className="flex gap-1.5 items-center text-muted-foreground">
-                    <Check className="h-4 w-4 stroke-[3px] text-primary" />
-                    <p className="text-sm">Verified Purchase</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* customer 2 */}
-            <div className="flex flex-auto flex-col gap-4 lg:pr-8 x1:pr-20">
-              <div className="flex gap-0.5 mb-2">
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5  text-primary fill-primary" />
-                <Star className="h-5 w-5 text-primary fill-primary" />
-              </div>
-              <div className="text-lg leading-8">
-                <p>
-                  "I usually keep my keys in my pocket and that led to some
-                  pretty heavy scratch marks on all of my last phone cases the
-                  image is super clear. This one besides a barely noticible
-                  scratch on the corner.
-                  <span className="px-2 bg-highlight text-highlight-foreground rounded-sm space-x-2">
-                    looks brand new after a year of usage.{" "}
-                  </span>{" "}
-                  Highly Recommended!"{" "}
-                </p>
-              </div>
-
-              <div className="flex gap-4 mt-2">
-                <img
-                  src="/users/user-9.jpg"
-                  alt=""
-                  className="rounded-full w-12 h-12"
-                />
-                <div className="flez flex-col">
-                  <p className="font-semibold">Priya Das</p>
-                  <div className="flex gap-1.5 items-center text-muted-foreground">
-                    <Check className="h-4 w-4 stroke-[3px] text-primary" />
-                    <p className="text-sm">Verified Purchase</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Feature strip */}
+      <section className="border-y border-border bg-card">
+        <MaxWidthWrapper>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 py-8">
+            {FEATURES.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="text-sm font-medium">{label}</span>
+              </li>
+            ))}
+          </ul>
         </MaxWidthWrapper>
-
-        <div className="pt-16">
-          <Reviews />
-        </div>
       </section>
 
-      {/* buying section */}
-      <section className="py-4">
-        <MaxWidthWrapper className="py-24">
-          <div className="mb-12 px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl sm:text-center">
-              <h2 className="order-1  tracking-tight text-center text-balance leading-tight! font-bold text-5xl md:text-6xl text-foreground my-2">
-                Upload your photo and get{" "}
-                <span className="relative px-2 bg-primary text-primary-foreground rounded-sm py-1">
-                  your own case
-                </span>{" "}
-                now
+      {/* How it works */}
+      <section id="how-it-works" className="scroll-mt-14 py-24">
+        <MaxWidthWrapper>
+          <SectionHeading eyebrow="How it works">
+            Your case in three simple steps
+          </SectionHeading>
+
+          <ol className="mt-16 grid gap-6 md:grid-cols-3">
+            {STEPS.map(({ icon: Icon, title, description }, i) => (
+              <li
+                key={title}
+                className="relative rounded-2xl border border-border bg-card p-8 shadow-sm"
+              >
+                <span className="absolute right-6 top-6 text-5xl font-bold text-secondary select-none">
+                  0{i + 1}
+                </span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 text-xl font-semibold">{title}</h3>
+                <p className="mt-2 text-muted-foreground">{description}</p>
+              </li>
+            ))}
+          </ol>
+        </MaxWidthWrapper>
+      </section>
+
+      {/* Photo to case showcase */}
+      <section className="pb-24">
+        <MaxWidthWrapper>
+          <div className="grid items-center gap-16 rounded-3xl bg-secondary px-6 py-16 sm:px-12 lg:grid-cols-2 lg:px-16">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">
+                From photo to case
+              </p>
+              <h2 className="mt-3 tracking-tight text-balance font-bold leading-tight! text-foreground text-4xl md:text-5xl">
+                Upload your photo and get your own case now
               </h2>
-            </div>
-          </div>
 
-          <div className="mx-auto max-w-6xl px-6 lg:px-8 pt-10">
-            <div className="relative flex flex-col items-center md:grid grid-cols-2 gap-40">
-              <img
-                src="/arrow.png"
-                className="absolute top-100 md:top-1/2 -translate-y-1/2 z-10 left-1/2 -translate-x-1/2 rotate-90 md:rotate-0"
-              />
+              <ul className="mt-8 space-y-3">
+                {CASE_DETAILS.map((detail) => (
+                  <li key={detail} className="flex items-center gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <Check className="h-4 w-4 stroke-[3px]" />
+                    </span>
+                    {detail}
+                  </li>
+                ))}
+              </ul>
 
-              <div className="relative h-80 md:h-full w-full md:justify-self-end max-w-sm rounded-xl bg-gray-900/5 ring-inset ring-gray-900/10 lg:rounded-2xl">
-                <img
-                  src="/girl_with_dog.jpeg"
-                  className="rounded-md object-cover bg-white shadow-2xl ring-1 ring-gray-900/10 h-full w-full"
-                />
-              </div>
-
-              <Phone className="w-60" imgSrc="/girl_with_dog.jpeg" />
-            </div>
-          </div>
-
-          <ul className="mx-auto mt-12 max-w-prose sm:text-lg space-y-2 w-fit">
-            <li className="w-fit">
-              <Check className="h-5 w-5 text-primary inline mr-1.5" />
-              High-quality silicone material
-            </li>
-            <li className="w-fit">
-              <Check className="h-5 w-5 text-primary inline mr-1.5" />
-              Scratch- and fingerprint resistant coating
-            </li>
-            <li className="w-fit">
-              <Check className="h-5 w-5 text-primary inline mr-1.5" />
-              Wireless charging compatible
-            </li>
-            <li className="w-fit">
-              <Check className="h-5 w-5 text-primary inline mr-1.5" />
-              High quality Printing
-            </li>
-
-            <div className="flex justify-center">
               <Link
-                className={buttonVariants({
-                  size: "lg",
-                  className: "mx-auto mt-8",
-                })}
                 href="/configure/upload"
+                className={cn(buttonVariants({ size: "lg" }), "mt-10 h-12 rounded-full px-8 text-base")}
               >
                 Create your case now <ArrowRight className="h-4 w-4 ml-1.5" />
               </Link>
             </div>
-          </ul>
+
+            <div className="relative flex items-center justify-center gap-6 sm:gap-10">
+              <div className="w-40 sm:w-52 aspect-[3/4] overflow-hidden rounded-2xl bg-card shadow-xl ring-1 ring-border -rotate-3">
+                <img
+                  src="/girl_with_dog.jpeg"
+                  alt="Customer photo of a girl with her dog"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <img
+                src="/arrow.png"
+                alt=""
+                aria-hidden="true"
+                className="w-12 sm:w-16 shrink-0"
+              />
+              <Phone className="w-32 sm:w-44 rotate-3 rounded-[20px] sm:rounded-[28px]" imgSrc="/girl_with_dog.jpeg" />
+            </div>
+          </div>
+        </MaxWidthWrapper>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-muted py-24">
+        <MaxWidthWrapper>
+          <SectionHeading eyebrow="Reviews">
+            What our customers say
+          </SectionHeading>
+
+          <div className="mx-auto mt-16 grid max-w-5xl gap-6 lg:grid-cols-2">
+            {TESTIMONIALS.map((t) => (
+              <figure
+                key={t.name}
+                className="flex flex-col rounded-2xl border border-border bg-card p-8 shadow-sm"
+              >
+                <Stars className="h-5 w-5" />
+                <blockquote className="mt-6 flex-1 text-lg leading-8">
+                  &ldquo;{t.before}
+                  <span className="rounded-sm bg-highlight px-1 text-highlight-foreground">
+                    {t.highlight}
+                  </span>
+                  {t.after}&rdquo;
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <img
+                    src={t.avatar}
+                    alt=""
+                    className="h-12 w-12 rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="font-semibold">{t.name}</p>
+                    <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 stroke-[3px] text-primary" />
+                      Verified Purchase
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </MaxWidthWrapper>
+
+        <div className="pt-8">
+          <Reviews />
+        </div>
+      </section>
+
+      {/* Closing call to action */}
+      <section className="py-24">
+        <MaxWidthWrapper>
+          <div className="relative overflow-hidden rounded-3xl bg-foreground px-6 py-16 text-center sm:px-16">
+            <h2 className="mx-auto max-w-2xl tracking-tight text-balance font-bold leading-tight! text-background text-4xl md:text-5xl">
+              Ready to make it yours?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-background/70 text-lg">
+              Protect your memories, not just your phone.
+            </p>
+            <Link
+              href="/configure/upload"
+              className={cn(buttonVariants({ size: "lg" }), "mt-10 h-12 rounded-full px-8 text-base")}
+            >
+              Create your case now <ArrowRight className="h-4 w-4 ml-1.5" />
+            </Link>
+          </div>
         </MaxWidthWrapper>
       </section>
     </main>
