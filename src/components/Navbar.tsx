@@ -1,3 +1,4 @@
+import { isAdminEmail } from "@/lib/auth";
 import React from "react";
 import MaxWidthWrapper from "./MaxWidthWrapper";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import {
 const Navbar = async () => {
   const { getUser } = getKindeServerSession();
   const user = await getUser();
-  const isAdmin = user?.email === process.env.ADMIN_EMAIL;
+  const isAdmin = isAdminEmail(user?.email);
   return (
     <nav className="sticky top-0 z-100 h-14 inset-x-0 w-full border-b border-border bg-background/80 backdrop-blur-lg transition-all">
       <MaxWidthWrapper>

@@ -17,17 +17,15 @@ import {
 } from "@/components/ui/table";
 import { db } from "@/db";
 import { formatPrice } from "@/lib/utils";
-import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
+import { getAdminUser } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import StatusDropdown from "./StatusDropdown";
 
 const Page = async () => {
-  const { getUser } = getKindeServerSession();
-  const user = await getUser();
+  // Non-admins get a 404, so the page does not reveal that it exists.
+  const admin = await getAdminUser();
 
-  const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
-
-  if (!user || user.email !== ADMIN_EMAIL) {
+  if (!admin) {
     return notFound();
   }
 

@@ -18,11 +18,19 @@ export async function POST(req: Request) {
       return new Response("Invalid signature", { status: 400 });
     }
 
-    const event = stripe.webhooks.constructEvent(
-      body,
-      signature,
-      process.env.STRIPE_WEBHOOK_SECRET!
-    );
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    if (!webhookSecret) {
+      console.error("Stripe webhook: STRIPE_WEBHOOK_SECRET is not set");
+      return new Response("Webhook not configured", { status: 500 });
+    }
+
+    // Only requests signed by Stripe get past this point.
+    let event: Stripe.Event;
+    try {
+      event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
+    } catch {
+      return new Response("Invalid signature", { status: 400 });
+    }
 
     if (event.type === "checkout.session.completed") {
       if (!event.data.object.customer_details?.email) {
@@ -38,6 +46,16 @@ export async function POST(req: Request) {
 
       if (!userId || !orderId) {
         throw new Error("Invalid request metadata");
+      }
+
+      // Stripe retries deliveries, and both /api/webhook and /api/webhooks point here. Handle each
+      // order once so retries don't add duplicate addresses or send the email twice.
+      const existing = await db.order.findUnique({
+        where: { id: orderId },
+        select: { isPaid: true },
+      });
+      if (existing?.isPaid) {
+        return NextResponse.json({ received: true });
       }
 
       const billingAddress = session.customer_details!.address;
@@ -97,7 +115,7 @@ export async function POST(req: Request) {
       });
     }
 
-    return NextResponse.json({ result: event, ok: true });
+    return NextResponse.json({ received: true });
   } catch (err) {
     console.error(err);
 

@@ -5,25 +5,35 @@ import { db } from "@/db";
 import { stripe } from "@/lib/stripe";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 import type { Order } from "@/generated/prisma/browser";
+import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
 
 export const createCheckoutSession = async ({
   configId,
 }: {
   configId: string;
 }) => {
+  const { getUser } = getKindeServerSession();
+  const user = await getUser();
+
+  if (!user) {
+    throw new Error("You need to be logged in");
+  }
+
+  // Every call creates a Stripe product and checkout session, so cap it per account.
+  if (!rateLimit(`checkout:${user.id}`, RATE_LIMITS.checkout)) {
+    throw new Error("Too many checkout attempts. Please wait a few minutes.");
+  }
+
+  if (typeof configId !== "string" || configId.length === 0 || configId.length > 64) {
+    throw new Error("No such configuration found");
+  }
+
   const configuration = await db.configuration.findUnique({
     where: { id: configId },
   });
 
   if (!configuration) {
     throw new Error("No such configuration found");
-  }
-
-  const { getUser } = getKindeServerSession();
-  const user = await getUser();
-
-  if (!user) {
-    throw new Error("You need to be logged in");
   }
 
   const { finish, material } = configuration;
@@ -42,7 +52,9 @@ export const createCheckoutSession = async ({
     },
   });
 
-  console.log(user.id, configuration.id);
+  if (existingOrder?.isPaid) {
+    throw new Error("This order has already been paid for");
+  }
 
   if (existingOrder) {
     order = existingOrder;
@@ -55,8 +67,6 @@ export const createCheckoutSession = async ({
       },
     });
   }
-
-  console.log(user.id, configuration.id);
 
   const product = await stripe.products.create({
     name: "Custom iPhone Case",

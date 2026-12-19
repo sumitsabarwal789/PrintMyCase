@@ -4,11 +4,16 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { EMAIL_FROM } from "@/config/email";
 import { CONTACT_TOPICS } from "./contact-options";
+import { RATE_LIMITS, clientIp, rateLimit } from "@/lib/rate-limit";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const ContactSchema = z.object({
-  name: z.string().trim().min(1, "Enter your name").max(80, "Must be 80 characters or fewer"),
+  // Line breaks are removed because the name goes into the email subject line.
+  name: z
+    .string()
+    .transform((value) => value.replace(/[\r\n]+/g, " ").trim())
+    .pipe(z.string().min(1, "Enter your name").max(80, "Must be 80 characters or fewer")),
   email: z.email("Enter a valid email address").trim().max(120),
   topic: z.enum(CONTACT_TOPICS.map((t) => t.value), "Choose a topic"),
   orderNumber: z.string().trim().max(40, "Must be 40 characters or fewer"),
@@ -24,6 +29,7 @@ export type ContactField = keyof z.input<typeof ContactSchema>;
 export type ContactState = {
   status: "idle" | "success" | "error";
   errors?: Partial<Record<ContactField, string>>;
+  rateLimited?: boolean;
 };
 
 export async function sendContactMessage(
@@ -32,6 +38,11 @@ export async function sendContactMessage(
 ): Promise<ContactState> {
   // Honeypot: hidden from people, so only bots fill it. Pretend it worked.
   if (formData.get("company")) return { status: "success" };
+
+  // Each message emails the admin inbox, so cap how often one visitor can send.
+  if (!rateLimit(`contact:${await clientIp()}`, RATE_LIMITS.contact)) {
+    return { status: "error", rateLimited: true };
+  }
 
   const parsed = ContactSchema.safeParse({
     name: formData.get("name") ?? "",

@@ -28,7 +28,13 @@ const Fields = ({ defaults, onSent }: { defaults: Defaults; onSent: () => void }
     async (prev, formData) => {
       const result = await sendContactMessage(prev, formData);
       if (result.status === "success") onSent();
-      else if (!result.errors) {
+      else if (result.rateLimited) {
+        toast({
+          title: "Too many messages",
+          description: "Please wait a few minutes before sending another message.",
+          variant: "destructive",
+        });
+      } else if (!result.errors) {
         toast({
           title: "Message not sent",
           description: "There was an error on our end. Please try again.",
