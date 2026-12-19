@@ -38,6 +38,7 @@ const Page = async () => {
   const hasSavedAddress = Boolean(
     dbUser?.street || dbUser?.city || dbUser?.postalCode || dbUser?.country
   );
+  const hasSavedDetails = hasSavedAddress || Boolean(dbUser?.phoneNumber);
   const lastShipping = latestOrder?.shippingAddress;
   const knownCountry = (code?: string | null) =>
     PROFILE_COUNTRIES.some((c) => c.value === code) ? code! : "";
@@ -98,12 +99,12 @@ const Page = async () => {
       <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
         <h2 className="text-lg font-semibold">Contact &amp; address</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {hasSavedAddress || !lastShipping
+          {hasSavedDetails || !lastShipping
             ? "Keep your phone number and address up to date."
             : "We've filled this in from your last order. Save it to keep it on your account."}
         </p>
         <div className="mt-6">
-          <ProfileForm defaults={defaults} />
+          <ProfileForm defaults={defaults} hasSavedDetails={hasSavedDetails} />
         </div>
       </section>
 
