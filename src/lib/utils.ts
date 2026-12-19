@@ -19,7 +19,7 @@ export function constructMetadata({
   title = "PrintMyCase - custom high-quality phone cases",
   description = "Create custom high-quality phone cases in seconds",
   image = "/thumbnail.png",
-  icons = "/logo-2.png",
+  icons = "/icon.svg",
 }: {
   title?: string;
   description?: string;
