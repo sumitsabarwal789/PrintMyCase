@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { Resend } from "resend";
+import { EMAIL_FROM } from "@/config/email";
 import OrderReceivedEmail from "@/components/emails/OrderRecieved";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -77,7 +78,7 @@ export async function POST(req: Request) {
       });
 
       await resend.emails.send({
-        from: "PrintMyCase <sumitsabarwal7@gmail.com>",
+        from: EMAIL_FROM,
         to: [event.data.object.customer_details.email],
         subject: "Thanks for your order!",
         react: OrderReceivedEmail({
