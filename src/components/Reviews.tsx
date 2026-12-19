@@ -150,8 +150,8 @@ function ReviewGrid() {
             />
           </>
         ) : null}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-slate-100" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-slate-100" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-muted" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-muted" />
       </div>
     </>
   );

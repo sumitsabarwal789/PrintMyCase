@@ -3,147 +3,127 @@ import MaxWidthWrapper from "@/components/MaxWidthWrapper";
 import Phone from "@/components/Phone";
 import { Reviews } from "@/components/Reviews";
 import { buttonVariants } from "@/components/ui/button";
+import EdgeBlurMarqueeHero, {
+  type EdgeBlurMarqueeImage,
+} from "@/components/ui/edge-blur-marquee-hero";
 import { ArrowRight, Check, Star } from "lucide-react";
 import Link from "next/link";
 
+// Customer photos that drift behind the hero, one list per row.
+const HERO_ROWS: EdgeBlurMarqueeImage[][] = [
+  [
+    { src: "/testimonials/1.jpg", alt: "Smiling golden retriever in a forest" },
+    { src: "/testimonials/couple.jpeg", alt: "Couple photo printed on a case" },
+    { src: "/horse_phone.jpg", alt: "Girl kissing her horse" },
+    { src: "/testimonials/4.jpg", alt: "Customer photo" },
+  ],
+  [
+    { src: "/testimonials/family.jpeg", alt: "Family photo printed on a case" },
+    { src: "/girl_with_dog.jpeg", alt: "Girl hugging her dog" },
+    { src: "/testimonials/3.jpg", alt: "Customer photo" },
+    { src: "/testimonials/couple2.webp", alt: "Couple photo" },
+  ],
+  [
+    { src: "/testimonials/5.jpg", alt: "Customer photo" },
+    { src: "/horse.jpg", alt: "Horse in a field" },
+    { src: "/testimonials/1.jpg", alt: "Smiling golden retriever in a forest" },
+    { src: "/testimonials/family.jpeg", alt: "Family photo printed on a case" },
+  ],
+];
+
+const HERO_FEATURES = [
+  "High-quality, durable material",
+  "3 year print guarantee",
+  "All iPhone models supported",
+];
+
+const HERO_AVATARS = [
+  "/users/user-7.jpeg",
+  "/users/user-6.jpeg",
+  "/users/user-8.jpg",
+  "/users/user-9.jpg",
+  "/users/user-5.jpg",
+];
+
 export default function Home() {
   return (
-    <main className="bg-slate-50">
-      <section>
-        <MaxWidthWrapper
-          className="pb-24 pt-10 lg:grid lg:grid-cols-3
-        sm:pb-32 1g:gap-x-0 xl:gap-x-8 lg:pt-24 xl:pt-32 lg:pb-5"
+    <main className="bg-background">
+      <section className="h-[calc(100svh-3.5rem)] min-h-[680px]">
+        <EdgeBlurMarqueeHero
+          rowImages={HERO_ROWS}
+          cardWidth={220}
+          cardHeight={280}
+          phoneCardWidth={120}
+          phoneCardHeight={152}
+          radius={28}
+          speed={30}
+          rainbow={60}
+          backdropWidth={64}
+          backdropHeight={92}
+          backdropOpacity={94}
+          contentWidth={820}
+          background="hsl(var(--background))"
+          headline="Your image on a Custom Phone Case"
         >
-          <div className="col-span-2 px-6 lg:px-0 lg:pt-4">
-            <div className="relative mx-auto text-center lg:text-left flex flex-col items-center lg:items-start">
-              <div className="absolute w-28 left-0 -top-20 hidden lg:block">
-                <img src="/logo-1.png" className="w-160" />
+          <div className="flex flex-col items-center text-center">
+            <h1 className="tracking-tight text-balance font-bold leading-tight! text-foreground text-4xl sm:text-5xl md:text-6xl">
+              Your image on a{" "}
+              <span className="bg-primary px-2 text-primary-foreground rounded-sm">
+                Custom
+              </span>{" "}
+              Phone Case
+            </h1>
+            <p className="mt-5 text-base sm:text-lg max-w-prose text-muted-foreground text-balance">
+              Capture your favourite memories with your own{" "}
+              <span className="font-semibold text-foreground">one-of-one</span>{" "}
+              phone case. PrintMyCase allows you to protect your memories, not
+              just your phone case.
+            </p>
+
+            <ul className="mt-5 flex flex-col sm:flex-row flex-wrap justify-center gap-x-6 gap-y-2 text-sm sm:text-base font-medium">
+              {HERO_FEATURES.map((feature) => (
+                <li key={feature} className="flex gap-1.5 items-center">
+                  <Check className="h-5 w-5 shrink-0 text-primary" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/configure/upload"
+              className={buttonVariants({ size: "lg", className: "mt-7" })}
+            >
+              Create your case now <ArrowRight className="h-4 w-4 ml-1.5" />
+            </Link>
+
+            <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
+              <div className="flex -space-x-4">
+                {HERO_AVATARS.map((src) => (
+                  <img
+                    key={src}
+                    className="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-background"
+                    src={src}
+                    alt="user image"
+                  />
+                ))}
               </div>
-              <h1 className="relative w-fit tracking-tight text-balance mt-16 font-bold leading-tight! text-gray-900 text-5xl md:text-6xl lg:text-7xl">
-                Your image on a{" "}
-                <span className="bg-purple-600 px-2 text-white rounded-sm">
-                  Custom
-                </span>{" "}
-                Phone Case
-              </h1>
-              <p className="mt-8 text-lg lg:pr-10 max-w-prose text-center lg:text-left text-balance md:text-wrap">
-                Capture your favourite memories with your own{" "}
-                <span className="font-semibold">one-of-one</span> phone case.
-                PrintMyCase allows you to protect your memories, not just your
-                phone case.
-              </p>
-
-              <ul
-                className="mt-8 space-y-2 text-left font-medium flex
-flex-col items-center sm:items-start"
-              >
-                <div className="space-y-2">
-                  <li className="flex gap-1.5 items-center text-left">
-                    <Check className="h-5 w-5 shrink-0 ☐ text-purple-700 " />
-                    High-quality, durable material
-                  </li>
-                  <li className="flex gap-1.5 items-center text-left">
-                    <Check className="h-5 w-5 shrink-0 ☐ text-purple-700 " />3
-                    year print guarantee
-                  </li>
-                  <li className="flex gap-1.5 items-center text-left">
-                    <Check className="h-5 w-5 shrink-0 ☐ text-purple-700 " />
-                    All iphone models supported
-                  </li>
+              <div className="flex flex-col items-center sm:items-start">
+                <div className="flex gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 text-primary fill-primary" />
+                  ))}
                 </div>
-              </ul>
-
-              <div
-                className="mt-12 flex flex-col sm:flex-row items-center
-sm:items-start gap-5"
-              >
-                <div className="flex -space-x-4">
-                  <img
-                    className="inline-block h-10 w-10 rounded-full ring-2
-ring-slate-100"
-                    src="/users/user-7.jpeg"
-                    alt="user image"
-                  />
-                  <img
-                    className="inline-block h-10 w-10 rounded-full ring-2
-ring-slate-100"
-                    src="/users/user-6.jpeg"
-                    alt="user image"
-                  />
-                  <img
-                    className="inline-block h-10 w-10 rounded-full ring-2
-ring-slate-100"
-                    src="/users/user-8.jpg"
-                    alt="user image"
-                  />
-                  <img
-                    className="inline-block h-10 w-10 rounded-full ring-2
-ring-slate-100"
-                    src="/users/user-9.jpg"
-                    alt="user image"
-                  />
-                  <img
-                    className="inline-block h-10 w-10 rounded-full ring-2 object-cover
-ring-slate-100"
-                    src="/users/user-5.jpg"
-                    alt="user image"
-                  />
-                </div>
-                <div className="flex flex-col justify-between items-center sm:items-start">
-                  <div className="flex gap-0.5 ">
-                    <Star
-                      className="h-4 w-4 ☐ text-purple-700
-fill-purple-500"
-                    />
-                    <Star
-                      className="h-4 w-4 text-purple-700
-fill-purple-500"
-                    />
-                    <Star
-                      className="h-4 w-4 ☐ text-purple-700
-fill-purple-500"
-                    />
-                    <Star
-                      className="h-4 w-4 ☐ text-purple-700
-fill-purple-500"
-                    />
-                    <Star
-                      className="h-4 w-4 ☐ text-purple-700
-fill-purple-500"
-                    />
-                  </div>
-
-                  <p>
-                    <span className="font-semibold">1.250</span> Happy Customers
-                  </p>
-                </div>
+                <p>
+                  <span className="font-semibold">1.250</span> Happy Customers
+                </p>
               </div>
             </div>
           </div>
-
-          <div
-            className="col-span-full lg:col-span-1 w-full flex justify-center
-px-8 sm:px-16 md:px-0 mt-32 1g: mx-0 lg:mt-20 h-fit"
-          >
-            <div className="relative md:max-w-x1">
-              <img
-                src="/your-image.png"
-                className="absolute w-40 lg:w-52
-left-56 -top-20 select-none hidden sm:block lg:hidden xl:block"
-              />
-              <img
-                src="/line.png"
-                className="absolute w-20 -left-6 -bottom-6
-select-none"
-              />
-              <Phone className="w-64" imgSrc="/testimonials/1.jpg" />
-            </div>
-          </div>
-        </MaxWidthWrapper>
+        </EdgeBlurMarqueeHero>
       </section>
 
       {/* value proposition section */}
-      <section className=" bg-slate-100 py-24">
+      <section className=" bg-muted py-24">
         <MaxWidthWrapper
           className="flex flex-col items-center gap-16
 sm:gap-32"
@@ -155,12 +135,12 @@ sm:gap-6"
             <h2
               className="order-1 mt-2 tracking-tight text-center
 text-balance leading-tight! font-bold text-5xl md:text-6xl
-text-gray-900"
+text-foreground"
             >
               What our{" "}
               <span className="relative px-2">
                 customers{" "}
-                <Icons.underline className="hidden sm:block pointer-events-none absolute inset-x-0 -bottom-6 text-purple-700" />
+                <Icons.underline className="hidden sm:block pointer-events-none absolute inset-x-0 -bottom-6 text-primary" />
               </span>{" "}
               say
             </h2>
@@ -178,17 +158,17 @@ text-gray-900"
           >
             <div className="flex flex-auto flex-col gap-4 lg:pr-8 x1:pr-20">
               <div className="flex gap-0.5 mb-2">
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5 text-purple-700 ☐ fill-purple-500" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5 text-primary fill-primary" />
               </div>
               <div className="text-lg leading-8">
                 <p>
                   "The case feels durable and I even got a compliment on the
                   design. Had the case for two and half months now and{" "}
-                  <span className="px-2 bg-teal-500 text-white rounded-sm space-x-2">
+                  <span className="px-2 bg-highlight text-highlight-foreground rounded-sm space-x-2">
                     the image is super clear.{" "}
                   </span>{" "}
                   On the case I had before , the image started fading into
@@ -204,8 +184,8 @@ text-gray-900"
                 />
                 <div className="flez flex-col">
                   <p className="font-semibold">Amit Sharma</p>
-                  <div className="flex gap-1.5 items-center text-zinc-600">
-                    <Check className="h-4 w-4 stroke-[3px] text-purple-700" />
+                  <div className="flex gap-1.5 items-center text-muted-foreground">
+                    <Check className="h-4 w-4 stroke-[3px] text-primary" />
                     <p className="text-sm">Verified Purchase</p>
                   </div>
                 </div>
@@ -215,11 +195,11 @@ text-gray-900"
             {/* customer 2 */}
             <div className="flex flex-auto flex-col gap-4 lg:pr-8 x1:pr-20">
               <div className="flex gap-0.5 mb-2">
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5  text-purple-700 ☐ fill-purple-500" />
-                <Star className="h-5 w-5 text-purple-700 ☐ fill-purple-500" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5  text-primary fill-primary" />
+                <Star className="h-5 w-5 text-primary fill-primary" />
               </div>
               <div className="text-lg leading-8">
                 <p>
@@ -227,7 +207,7 @@ text-gray-900"
                   pretty heavy scratch marks on all of my last phone cases the
                   image is super clear. This one besides a barely noticible
                   scratch on the corner.
-                  <span className="px-2 bg-teal-500 text-white rounded-sm space-x-2">
+                  <span className="px-2 bg-highlight text-highlight-foreground rounded-sm space-x-2">
                     looks brand new after a year of usage.{" "}
                   </span>{" "}
                   Highly Recommended!"{" "}
@@ -242,8 +222,8 @@ text-gray-900"
                 />
                 <div className="flez flex-col">
                   <p className="font-semibold">Priya Das</p>
-                  <div className="flex gap-1.5 items-center text-zinc-600">
-                    <Check className="h-4 w-4 stroke-[3px] text-purple-700" />
+                  <div className="flex gap-1.5 items-center text-muted-foreground">
+                    <Check className="h-4 w-4 stroke-[3px] text-primary" />
                     <p className="text-sm">Verified Purchase</p>
                   </div>
                 </div>
@@ -262,9 +242,9 @@ text-gray-900"
         <MaxWidthWrapper className="py-24">
           <div className="mb-12 px-6 lg:px-8">
             <div className="mx-auto max-w-2xl sm:text-center">
-              <h2 className="order-1  tracking-tight text-center text-balance leading-tight! font-bold text-5xl md:text-6xl text-gray-900 my-2">
+              <h2 className="order-1  tracking-tight text-center text-balance leading-tight! font-bold text-5xl md:text-6xl text-foreground my-2">
                 Upload your photo and get{" "}
-                <span className="relative px-2 bg-purple-600 text-white rounded-sm py-1">
+                <span className="relative px-2 bg-primary text-primary-foreground rounded-sm py-1">
                   your own case
                 </span>{" "}
                 now
@@ -292,19 +272,19 @@ text-gray-900"
 
           <ul className="mx-auto mt-12 max-w-prose sm:text-lg space-y-2 w-fit">
             <li className="w-fit">
-              <Check className="h-5 w-5 text-purple-700 inline mr-1.5" />
+              <Check className="h-5 w-5 text-primary inline mr-1.5" />
               High-quality silicone material
             </li>
             <li className="w-fit">
-              <Check className="h-5 w-5 text-purple-700 inline mr-1.5" />
+              <Check className="h-5 w-5 text-primary inline mr-1.5" />
               Scratch- and fingerprint resistant coating
             </li>
             <li className="w-fit">
-              <Check className="h-5 w-5 text-purple-700 inline mr-1.5" />
+              <Check className="h-5 w-5 text-primary inline mr-1.5" />
               Wireless charging compatible
             </li>
             <li className="w-fit">
-              <Check className="h-5 w-5 text-purple-700 inline mr-1.5" />
+              <Check className="h-5 w-5 text-primary inline mr-1.5" />
               High quality Printing
             </li>
 

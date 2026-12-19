@@ -36,6 +36,9 @@
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
 
+  --color-highlight: hsl(var(--highlight));
+  --color-highlight-foreground: hsl(var(--highlight-foreground));
+
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
 
@@ -93,49 +96,54 @@
 }
 
 @layer base {
+  /* Brand theme: violet + pink, taken from the PrintMyCase logo. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 270 40% 99%;
+    --foreground: 263 45% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 263 45% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --popover-foreground: 263 45% 11%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 265 60% 96%;
+    --secondary-foreground: 263 50% 22%;
+    --muted: 265 40% 96%;
+    --muted-foreground: 263 12% 44%;
+    --accent: 265 60% 95%;
+    --accent-foreground: 263 50% 22%;
+    --highlight: 322 81% 53%;
+    --highlight-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 142.1 76.2% 36.3%;
+    --border: 265 30% 90%;
+    --input: 265 30% 90%;
+    --ring: 262 83% 58%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 0 0% 95%;
-    --card: 24 9.8% 10%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 9%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 142.1 70.6% 45.3%;
-    --primary-foreground: 144.9 80.4% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 0 0% 98%;
+    --background: 263 40% 7%;
+    --foreground: 265 30% 96%;
+    --card: 263 35% 10%;
+    --card-foreground: 265 30% 96%;
+    --popover: 263 35% 10%;
+    --popover-foreground: 265 30% 96%;
+    --primary: 262 90% 68%;
+    --primary-foreground: 263 45% 11%;
+    --secondary: 263 30% 16%;
+    --secondary-foreground: 265 30% 96%;
+    --muted: 263 30% 16%;
+    --muted-foreground: 265 15% 68%;
+    --accent: 263 30% 18%;
+    --accent-foreground: 265 30% 96%;
+    --highlight: 322 85% 62%;
+    --highlight-foreground: 263 45% 11%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 85.7% 97.3%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 142.4 71.8% 29.2%;
+    --border: 263 25% 20%;
+    --input: 263 25% 20%;
+    --ring: 262 90% 68%;
   }
 }
 

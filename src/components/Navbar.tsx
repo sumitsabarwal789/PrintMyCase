@@ -19,7 +19,7 @@ const Navbar = async () => {
       <MaxWidthWrapper>
         <div className="flex h-14 items-center justify-between">
           <Link href="/" className=" flex z-40 font-semibold text-3xl">
-            Print <span className="text-purple-700">MyCase</span>
+            Print <span className="text-primary">MyCase</span>
           </Link>
 
           <div className="flex h-full items-center space-x-4">
@@ -69,7 +69,7 @@ const Navbar = async () => {
                   Login
                 </LoginLink>
 
-                <div className="h-8 w-px bg-zinc-200 hideen sm:block"></div>
+                <div className="h-8 w-px bg-border hidden sm:block"></div>
 
                 <Link
                   href="/configure/upload"
