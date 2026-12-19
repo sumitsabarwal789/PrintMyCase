@@ -7,7 +7,7 @@ import {
   Heading,
   Hr,
   Html,
-  Img,
+
   Preview,
   Row,
   Section,
@@ -23,11 +23,6 @@ const OrderReceivedEmail = ({
   orderId: string;
   orderDate: string;
 }) => {
-  const baseUrl =
-    process.env.NODE_ENV === "development"
-      ? "http://localhost:3000"
-      : "https://print-my-case.vercel.app/";
-
   return (
     <Html>
       <Head />
@@ -35,13 +30,9 @@ const OrderReceivedEmail = ({
       <Body style={main}>
         <Container style={container}>
           <Section style={message}>
-            <Img
-              src={`${baseUrl}/logo-2.png`}
-              width="65"
-              height="73"
-              alt="delivery phone"
-              style={{ margin: "auto" }}
-            />
+            <Text style={wordmark}>
+              Print<span style={{ color: BRAND_CORAL }}>MyCase</span>
+            </Text>
             <Heading style={global.heading}>Thank you for your order!</Heading>
             <Text style={global.text}>
               We're preparing everything for delivery and will notify you once
@@ -203,4 +194,15 @@ const footer = {
     fontSize: "13px",
     textAlign: "center",
   } as React.CSSProperties,
+};
+
+// Matches the site's primary coral (--primary: 11 76% 52%).
+const BRAND_CORAL = "#e0512a";
+
+const wordmark = {
+  margin: "0 auto",
+  textAlign: "center" as const,
+  fontSize: "28px",
+  fontWeight: 700,
+  color: "#1c1917",
 };

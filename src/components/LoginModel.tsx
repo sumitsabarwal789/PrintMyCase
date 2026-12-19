@@ -6,9 +6,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog";
-import Image from "next/image";
 import { LoginLink, RegisterLink } from "@kinde-oss/kinde-auth-nextjs/components";
 import { buttonVariants } from "./ui/button";
+import { LockKeyhole } from "lucide-react";
 
 const LoginModal = ({
   isOpen,
@@ -19,28 +19,23 @@ const LoginModal = ({
 }) => {
   return (
     <Dialog onOpenChange={setIsOpen} open={isOpen}>
-      <DialogContent className="absolute z-9999999">
+      <DialogContent className="absolute z-9999999 rounded-2xl">
         <DialogHeader>
-          <div className="relative mx-auto w-24 h-24 mb-2">
-            <Image
-              src="/logo-2.png"
-              alt="phone logo"
-              className="object-contain"
-              fill
-            />
-          </div>
-          <DialogTitle className="text-3xl text-center font-bold tracking-tight text-gray-900">
+          <span className="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+            <LockKeyhole className="h-8 w-8" />
+          </span>
+          <DialogTitle className="text-3xl text-center font-bold tracking-tight text-foreground">
             Log in to continue
           </DialogTitle>
           <DialogDescription className="text-base text-center py-2">
-            <span className="font-medium text-zinc-900">
+            <span className="font-medium text-foreground">
               Your configuration was saved!
             </span>{" "}
             Please login or create an account to complete your purchase.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="grid grid-cols-2 gap-6 divide-x divide-gray-200">
+        <div className="grid grid-cols-2 gap-4">
           <LoginLink className={buttonVariants({ variant: "outline" })}>
             Login
           </LoginLink>

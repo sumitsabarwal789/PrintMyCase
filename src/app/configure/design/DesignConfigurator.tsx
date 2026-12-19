@@ -155,7 +155,7 @@ const DesignConfigurator = ({
     <div className="relative mt-20 grid grid-cols-1 lg:grid-cols-3 mb-20 pb-20">
       <div
         ref={containerRef}
-        className="relative h-150 overflow-hidden col-span-2 w-full max-w-4xl flex items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-12 text-center focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
+        className="relative h-150 overflow-hidden col-span-2 w-full max-w-4xl flex items-center justify-center rounded-2xl border-2 border-dashed border-border bg-card/40 p-12 text-center focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
       >
         <div className="relative w-60 bg-opacity-50 pointer-events-none aspect-896/1831">
           <AspectRatio
@@ -170,7 +170,7 @@ const DesignConfigurator = ({
               className="pointer-events-none z-50 select-none"
             />
           </AspectRatio>
-          <div className="absolute z-40 inset-0 left-[3px] top-px right-[3px] bottom-px rounded-[32px] shadow-[0_0_0_99999px_rgba(229,231,235,0.6)]" />
+          <div className="absolute z-40 inset-0 left-[3px] top-px right-[3px] bottom-px rounded-[32px] shadow-[0_0_0_99999px_hsl(var(--background)/0.75)]" />
           <div
             className={cn(
               "absolute inset-0 left-[3px] top-px right-[3px] bottom-px rounded-[32px]",
@@ -218,11 +218,11 @@ const DesignConfigurator = ({
         </Rnd>
       </div>
 
-      <div className="h-150 w-full col-span-full lg:col-span-1 flex flex-col bg-white">
+      <div className="h-150 w-full col-span-full lg:col-span-1 flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm mt-8 lg:mt-0 lg:ml-6">
         <ScrollArea className="relative flex-1 overflow-auto">
           <div
             aria-hidden="true"
-            className="absolute z-10 inset-x-0 bottom-0 h-12 bg-linear-to-t from-white pointer-events-none"
+            className="absolute z-10 inset-x-0 bottom-0 h-12 bg-linear-to-t from-card pointer-events-none"
           />
 
           <div className="px-8 pb-12 pt-8">
@@ -230,7 +230,7 @@ const DesignConfigurator = ({
               Customize your case
             </h2>
 
-            <div className="w-full h-px bg-zinc-200 my-6" />
+            <div className="w-full h-px bg-border my-6" />
 
             <div className="relative mt-4 h-full flex flex-col justify-between">
               <div className="flex flex-col gap-6">
@@ -261,7 +261,7 @@ const DesignConfigurator = ({
                         <span
                           className={cn(
                             `bg-${color.tw}`,
-                            "h-8 w-8 rounded-full border border-black border-opacity-10"
+                            "h-8 w-8 rounded-full border border-foreground/10"
                           )}
                         />
                       </RadioGroup.Option>
@@ -276,7 +276,7 @@ const DesignConfigurator = ({
                       <Button
                         variant="outline"
                         role="combobox"
-                        className="w-full justify-between"
+                        className="w-full justify-between rounded-lg"
                       >
                         {options.model.label}
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -287,9 +287,9 @@ const DesignConfigurator = ({
                         <DropdownMenuItem
                           key={model.label}
                           className={cn(
-                            "flex text-sm gap-1 items-center p-1.5 cursor-default hover:bg-zinc-100",
+                            "flex text-sm gap-1 items-center p-1.5 cursor-default hover:bg-secondary",
                             {
-                              "bg-zinc-100":
+                              "bg-secondary":
                                 model.label === options.model.label,
                             }
                           )}
@@ -334,7 +334,7 @@ const DesignConfigurator = ({
                             value={option}
                             className={({ active, checked }) =>
                               cn(
-                                "relative block cursor-pointer rounded-lg bg-white px-6 py-4 shadow-xs border-2 border-zinc-200 focus:outline-hidden ring-0 focus:ring-0 outline-hidden sm:flex sm:justify-between",
+                                "relative block cursor-pointer rounded-xl bg-card px-6 py-4 shadow-xs border-2 border-border focus:outline-hidden ring-0 focus:ring-0 outline-hidden sm:flex sm:justify-between",
                                 {
                                   "border-primary": active || checked,
                                 }
@@ -344,7 +344,7 @@ const DesignConfigurator = ({
                             <span className="flex items-center">
                               <span className="flex flex-col text-sm">
                                 <RadioGroup.Label
-                                  className="font-medium text-gray-900"
+                                  className="font-medium text-foreground"
                                   as="span"
                                 >
                                   {option.label}
@@ -353,7 +353,7 @@ const DesignConfigurator = ({
                                 {option.description ? (
                                   <RadioGroup.Description
                                     as="span"
-                                    className="text-gray-500"
+                                    className="text-muted-foreground"
                                   >
                                     <span className="block sm:inline">
                                       {option.description}
@@ -367,7 +367,7 @@ const DesignConfigurator = ({
                               as="span"
                               className="mt-2 flex text-sm sm:ml-4 sm:mt-0 sm:flex-col sm:text-right"
                             >
-                              <span className="font-medium text-gray-900">
+                              <span className="font-medium text-foreground">
                                 {formatPrice(option.price / 100)}
                               </span>
                             </RadioGroup.Description>
@@ -382,8 +382,8 @@ const DesignConfigurator = ({
           </div>
         </ScrollArea>
 
-        <div className="w-full px-8 h-16 bg-white">
-          <div className="h-px w-full bg-zinc-200" />
+        <div className="w-full px-8 h-16 bg-card">
+          <div className="h-px w-full bg-border" />
           <div className="w-full h-full flex justify-end items-center">
             <div className="w-full flex gap-6 items-center">
               <p className="font-medium whitespace-nowrap">
