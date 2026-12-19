@@ -1,0 +1,19 @@
+node_modules
+.next
+.git
+.gitignore
+.vercel
+.claude
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+src/generated
+
+# Secrets stay out of the image; pass them at runtime (docker compose reads .env)
+.env
+.env*.local
+
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md

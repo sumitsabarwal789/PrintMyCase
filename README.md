@@ -38,3 +38,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Run with Docker
+
+The app ships a multi-stage `Dockerfile` (Next.js standalone output, non-root user) and a `docker-compose.yml`.
+
+```bash
+docker compose up --build      # builds the image and serves http://localhost:3005
+docker compose down            # stops it
+```
+
+- Runtime secrets (`DATABASE_URL`, Stripe, Kinde, UploadThing, Resend, ...) are read from `.env` by Compose. They are never copied into the image (`.dockerignore` excludes `.env*`).
+- `NEXT_PUBLIC_SERVER_URL` is inlined into the client bundle at build time. Override it for a deployed URL with `NEXT_PUBLIC_SERVER_URL=https://your-domain docker compose build`.
+- Without Compose: `docker build -t printmycase .` then `docker run -p 3005:3000 --env-file .env printmycase`.
