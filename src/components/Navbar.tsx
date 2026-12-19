@@ -2,11 +2,10 @@ import React from "react";
 import MaxWidthWrapper from "./MaxWidthWrapper";
 import Link from "next/link";
 import { buttonVariants } from "./ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleUser } from "lucide-react";
 import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
 import {
   LoginLink,
-  LogoutLink,
   RegisterLink,
 } from "@kinde-oss/kinde-auth-nextjs/components";
 
@@ -25,18 +24,6 @@ const Navbar = async () => {
           <div className="flex h-full items-center space-x-4">
             {user ? (
               <>
-                <LogoutLink
-                  postLogoutRedirectURL={process.env.KINDE_SITE_URL}
-                  className={buttonVariants({ size: "sm", variant: "ghost" })}
-                >
-                  Sign Out
-                </LogoutLink>
-                <Link
-                  href="/orders"
-                  className={buttonVariants({ size: "sm", variant: "ghost" })}
-                >
-                  My Orders
-                </Link>
                 {isAdmin ? (
                   <Link
                     href="/dashboard"
@@ -45,6 +32,17 @@ const Navbar = async () => {
                     Dashboard
                   </Link>
                 ) : null}
+                <Link
+                  href="/account"
+                  className={buttonVariants({
+                    size: "sm",
+                    variant: "ghost",
+                    className: "gap-1.5",
+                  })}
+                >
+                  <CircleUser className="h-4 w-4" />
+                  Account
+                </Link>
                 <Link
                   href="/configure/upload"
                   className={buttonVariants({
